@@ -1,0 +1,84 @@
+# Contratos de comunicação
+
+**Primeira integração:** Backend Java → Agent Runtime Python via HTTP/REST.
+
+Os exemplos abaixo são conceituais e serão convertidos em schemas validados e testes de contrato na implementação.
+
+## Iniciar execução
+
+`POST /api/v1/agent-runs`
+
+Request ilustrativo:
+
+```json
+{
+  "executionId": "uuid",
+  "projectId": "uuid",
+  "requirement": {
+    "title": "Adicionar endpoint de consulta",
+    "description": "Como usuário, quero consultar...",
+    "acceptanceCriteria": [
+      "Retornar HTTP 200 para entrada válida",
+      "Retornar erro padronizado para entrada inválida"
+    ]
+  },
+  "context": {
+    "repository": "https://github.com/org/repo",
+    "branch": "feature/example"
+  },
+  "policy": {
+    "maxIterations": 3,
+    "requireHumanApprovalBeforeCodeChanges": true
+  }
+}
+```
+
+Response conceitual:
+
+```json
+{
+  "runId": "uuid",
+  "executionId": "uuid",
+  "status": "ACCEPTED"
+}
+```
+
+## Consultar execução
+
+`GET /api/v1/agent-runs/{runId}`
+
+Response conceitual:
+
+```json
+{
+  "runId": "uuid",
+  "executionId": "uuid",
+  "status": "RUNNING",
+  "currentStep": "ARCHITECT",
+  "updatedAt": "2026-12-28T12:00:00Z"
+}
+```
+
+## Cancelar execução
+
+`POST /api/v1/agent-runs/{runId}/cancel`
+
+A operação deve ser idempotente. O runtime deve interromper o workflow e solicitar limpeza do workspace quando aplicável.
+
+## Health check
+
+`GET /health`
+
+Retorna estado operacional mínimo do runtime, sem expor detalhes sensíveis.
+
+## Requisitos dos contratos
+
+- Versionar prefixo de API (`/api/v1`).
+- Validar payloads na entrada e saída.
+- Definir timeouts e limites de tamanho.
+- Propagar `correlationId`/`traceparent`.
+- Usar erros padronizados com `code`, `message`, `retryable` e `correlationId`.
+- Não transmitir credenciais em payloads comuns.
+- Definir autenticação serviço-a-serviço antes de exposição fora do ambiente local.
+- Gerar OpenAPI e validar compatibilidade em CI.
+- Não considerar exemplos JSON deste documento como schemas executáveis.

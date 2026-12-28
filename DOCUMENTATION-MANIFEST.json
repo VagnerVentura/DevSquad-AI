@@ -1,0 +1,33 @@
+{
+  "project": "DevSquad AI",
+  "documentation_status": "initial proposal; review before treating ADRs as accepted",
+  "files": [
+    "README.md",
+    "docs/README.md",
+    "docs/adr/ADR-001-monorepo.md",
+    "docs/adr/ADR-002-java-python.md",
+    "docs/adr/ADR-003-langgraph.md",
+    "docs/adr/ADR-004-postgresql.md",
+    "docs/adr/ADR-005-execution-isolation.md",
+    "docs/adr/ADR-006-llm-provider-agnostic.md",
+    "docs/adr/ADR-007-rest-initial-communication.md",
+    "docs/adr/README.md",
+    "docs/agents/squad.md",
+    "docs/architecture/c4-components.md",
+    "docs/architecture/c4-containers.md",
+    "docs/architecture/c4-context.md",
+    "docs/architecture/contracts.md",
+    "docs/architecture/data-model.md",
+    "docs/architecture/execution-flow.md",
+    "docs/architecture/overview.md",
+    "docs/architecture/security-and-isolation.md",
+    "docs/backlog/initial-backlog.md",
+    "docs/learning-path/README.md",
+    "docs/operations/local-environment.md",
+    "docs/product/requirements.md",
+    "docs/product/vision-and-scope.md",
+    "docs/roadmap/integrated-roadmap.md",
+    "docs/roadmap/sprint-0.md"
+  ],
+  "file_count": 26
+}
