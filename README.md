@@ -80,6 +80,7 @@ A documentação define a visão, os limites, a arquitetura proposta, as decisõ
 - **DS-002 — Backend Spring Boot:** aplicação Java 21 inicia na porta `8080` e oferece `GET /actuator/health`, com status HTTP `200` e corpo contendo `"status":"UP"`.
 - **DS-003 — Agent Runtime FastAPI:** runtime Python 3.12 inicia na porta `8000` e oferece `GET /health`, com status HTTP `200` e corpo `{"status":"UP"}`.
 - **DS-004 — PostgreSQL local:** Docker Compose inicia o banco com volume persistente e health check.
+- **DS-005 — Configuração externa:** endereços e portas são configuráveis por ambiente, com exemplos locais sem segredos reais.
 
 ### Executar o backend
 
@@ -100,7 +101,7 @@ Invoke-RestMethod -Uri "http://localhost:8080/actuator/health"
 ```powershell
 cd agent-orchestrator
 .\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app
 ```
 
 Em outro terminal:
@@ -123,5 +124,9 @@ Para Docker no WSL, substitua `docker compose` por `wsl -- docker compose`.
 Consulte o [guia local](docs/operations/local-environment.md) e a
 [explicação didática da DS-004](docs/learning-path/ds-004-postgresql-compose.md).
 Os valores de exemplo são apenas para desenvolvimento, sem dados reais.
+
+Para configurar os serviços localmente, consulte o
+[guia de ambiente](docs/operations/local-environment.md#configuração) e a
+[explicação didática da DS-005](docs/learning-path/ds-005-configuracao-externa.md).
 
 LangGraph, o Execution Engine isolado, a conexão do backend ao banco e a integração HTTP Java → Python ainda não foram implementados.

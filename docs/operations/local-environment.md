@@ -53,10 +53,38 @@ Em etapas posteriores, o Compose pode incluir backend e runtime.
 
 ## Configuração
 
-- Manter `.env.example` com nomes de variáveis e valores fictícios.
-- Ignorar `.env` no Git.
-- Nunca commitar chaves de API, tokens do GitHub ou credenciais.
-- Separar configuração local, teste e produção.
+O `.env.example` documenta valores fictícios. O Compose lê `.env` na raiz para o
+PostgreSQL; backend e runtime iniciados diretamente **não carregam esse arquivo**.
+Para eles, defina as variáveis no terminal que inicia cada processo:
+
+| Serviço | Variáveis | Padrões |
+|---|---|---|
+| Backend | `SERVER_ADDRESS`, `SERVER_PORT` | `127.0.0.1`, `8080` |
+| Runtime | `UVICORN_HOST`, `UVICORN_PORT` | `127.0.0.1`, `8000` |
+| PostgreSQL | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | Exemplo local no `.env.example` |
+
+Exemplo de porta alternativa para o backend, no terminal que o inicia:
+
+```powershell
+$env:SERVER_ADDRESS = '127.0.0.1'
+$env:SERVER_PORT = '18080'
+```
+
+Para o runtime, em seu próprio terminal:
+
+```powershell
+$env:UVICORN_HOST = '127.0.0.1'
+$env:UVICORN_PORT = '18000'
+```
+
+Os comandos de inicialização abaixo usam esses valores quando definidos. Ajuste
+as URLs de verificação para as portas escolhidas. No Uvicorn, opções explícitas
+`--host` e `--port` têm precedência sobre as variáveis de ambiente.
+
+O `.env` é ignorado pelo Git, mas não é um cofre: nunca versione credenciais
+reais nem as registre em logs. Separe configurações e segredos de desenvolvimento,
+teste e produção. Só exponha serviços fora do localhost após avaliar autorização
+e controles de rede. Consulte o [guia didático da DS-005](../learning-path/ds-005-configuracao-externa.md).
 
 ## Comandos de validação
 
@@ -81,7 +109,7 @@ A resposta esperada inclui `status = UP`.
 ```powershell
 cd agent-orchestrator
 .\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app
 ```
 
 Em outro terminal:
