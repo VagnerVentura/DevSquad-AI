@@ -4,7 +4,7 @@
 
 O projeto também é um laboratório prático para estudar e aplicar três disciplinas: **AI Software Engineering**, **Agentic AI Engineering** e **AI Platform Engineering**.
 
-> **Status:** documentação e fundação arquitetural — Sprint 0. A implementação ainda não começou.
+> **Status:** fundação inicial em implementação. Backend, Agent Runtime e PostgreSQL local possuem serviços mínimos; o workflow de agentes ainda não foi implementado.
 >
 > **Princípio:** agentes podem propor e produzir mudanças, mas execução de código, acesso a ferramentas e alterações em repositórios devem ocorrer sob políticas explícitas, rastreabilidade e aprovação humana quando necessário.
 
@@ -79,6 +79,7 @@ A documentação define a visão, os limites, a arquitetura proposta, as decisõ
 - **DS-001 — Monorepo:** diretórios do produto e convenções documentados.
 - **DS-002 — Backend Spring Boot:** aplicação Java 21 inicia na porta `8080` e oferece `GET /actuator/health`, com status HTTP `200` e corpo contendo `"status":"UP"`.
 - **DS-003 — Agent Runtime FastAPI:** runtime Python 3.12 inicia na porta `8000` e oferece `GET /health`, com status HTTP `200` e corpo `{"status":"UP"}`.
+- **DS-004 — PostgreSQL local:** Docker Compose inicia o banco com volume persistente e health check.
 
 ### Executar o backend
 
@@ -108,4 +109,19 @@ Em outro terminal:
 Invoke-RestMethod -Uri "http://127.0.0.1:8000/health"
 ```
 
-PostgreSQL, LangGraph, o Execution Engine isolado e a integração HTTP Java → Python ainda não foram implementados.
+### Executar o PostgreSQL local
+
+Na raiz do repositório, com Docker e Compose instalados:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up -d
+docker compose ps
+```
+
+Para Docker no WSL, substitua `docker compose` por `wsl -- docker compose`.
+Consulte o [guia local](docs/operations/local-environment.md) e a
+[explicação didática da DS-004](docs/learning-path/ds-004-postgresql-compose.md).
+Os valores de exemplo são apenas para desenvolvimento, sem dados reais.
+
+LangGraph, o Execution Engine isolado, a conexão do backend ao banco e a integração HTTP Java → Python ainda não foram implementados.

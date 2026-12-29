@@ -9,7 +9,7 @@ O backlog é incremental e será repriorizado ao final de cada fase. Estimativas
 | DS-001 | Estruturar monorepo | Pastas e convenções documentadas | Alta |
 | DS-002 | Criar backend Spring Boot | Aplicação inicia e health check responde | Alta — implementado |
 | DS-003 | Criar Agent Runtime FastAPI | Aplicação inicia e `/health` responde | Alta — implementado |
-| DS-004 | Criar PostgreSQL via Compose | Banco sobe com volume e health check | Alta |
+| DS-004 | Criar PostgreSQL via Compose | Banco sobe com volume e health check | Alta — implementado |
 | DS-005 | Externalizar configurações | Sem segredos commitados; `.env.example` disponível | Alta |
 | DS-006 | Implementar cliente Java → Python | Chamada HTTP testada com timeout e erro tratado | Alta |
 | DS-007 | Documentar execução local | Desenvolvedor reproduz ambiente seguindo README | Alta |
