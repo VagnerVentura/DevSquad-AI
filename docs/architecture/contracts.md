@@ -2,7 +2,9 @@
 
 **Primeira integração:** Backend Java → Agent Runtime Python via HTTP/REST.
 
-Os exemplos abaixo são conceituais e serão convertidos em schemas validados e testes de contrato na implementação.
+Os contratos de execução abaixo são conceituais e serão convertidos em schemas
+validados e testes de contrato na implementação. O health check descrito ao
+final já possui integração mínima implementada.
 
 ## Iniciar execução
 
@@ -70,6 +72,29 @@ A operação deve ser idempotente. O runtime deve interromper o workflow e solic
 `GET /health`
 
 Retorna estado operacional mínimo do runtime, sem expor detalhes sensíveis.
+
+### Consulta pelo backend — implementada
+
+`GET /api/v1/runtime/health` chama o `GET /health` do runtime e retorna
+`{"status":"UP"}` quando recebe HTTP 200 e JSON válido com esse status.
+A resposta é limitada a 4096 bytes; redirecionamentos não são seguidos.
+
+O cabeçalho opcional `X-Correlation-Id` deve ser um UUID canônico. Se ausente,
+o backend gera um UUID; o identificador é enviado ao runtime e devolvido no
+cabeçalho da resposta. O runtime ainda não registra esse cabeçalho nem propaga
+`traceparent`, portanto isto não é tracing distribuído completo.
+
+| HTTP do backend | Código de erro | Situação |
+|---|---|---|
+| 400 | `INVALID_CORRELATION_ID` | UUID de entrada inválido |
+| 502 | `AGENT_RUNTIME_UNAVAILABLE` | Falha de conexão ou resposta 5xx do runtime |
+| 502 | `AGENT_RUNTIME_REJECTED` | Resposta 4xx do runtime |
+| 502 | `AGENT_RUNTIME_INVALID_RESPONSE` | Redirecionamento, conteúdo ou status inesperado |
+| 504 | `AGENT_RUNTIME_TIMEOUT` | Timeout de conexão ou leitura |
+
+Erros incluem `code`, `message`, `retryable` e `correlationId`, sem corpo
+interno do runtime. A indicação `retryable` não executa tentativas automáticas.
+A integração é apenas local: ainda não há autenticação entre serviços.
 
 ## Requisitos dos contratos
 

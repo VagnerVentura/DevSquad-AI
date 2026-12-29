@@ -59,3 +59,4 @@ Inclua o documento no mesmo pull request da implementação.
 
 - [DS-004 — PostgreSQL local com Docker Compose](ds-004-postgresql-compose.md)
 - [DS-005 — Configuração externa dos serviços](ds-005-configuracao-externa.md)
+- [DS-006 — Cliente HTTP Java → Agent Runtime](ds-006-cliente-http-runtime.md)

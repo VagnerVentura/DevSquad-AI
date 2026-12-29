@@ -1,6 +1,6 @@
 # Ambiente local — plano inicial
 
-**Status:** backend, Agent Runtime e PostgreSQL local possuem implementações mínimas independentes; as integrações entre eles ainda não foram implementadas.
+**Status:** backend, Agent Runtime e PostgreSQL local possuem implementações mínimas. O backend já consulta o health check do runtime; ainda não há integração com o banco.
 
 ## Ferramentas de desenvolvimento
 
@@ -60,6 +60,7 @@ Para eles, defina as variáveis no terminal que inicia cada processo:
 | Serviço | Variáveis | Padrões |
 |---|---|---|
 | Backend | `SERVER_ADDRESS`, `SERVER_PORT` | `127.0.0.1`, `8080` |
+| Cliente do runtime no backend | `AGENT_RUNTIME_BASE_URL`, `AGENT_RUNTIME_CONNECT_TIMEOUT_MS`, `AGENT_RUNTIME_READ_TIMEOUT_MS` | `http://127.0.0.1:8000`, `2000`, `3000` |
 | Runtime | `UVICORN_HOST`, `UVICORN_PORT` | `127.0.0.1`, `8000` |
 | PostgreSQL | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | Exemplo local no `.env.example` |
 
@@ -120,11 +121,32 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8000/health"
 
 A resposta esperada é `status = UP`.
 
+### Integração backend → runtime
+
+Inicie o runtime e o backend em terminais separados conforme os comandos acima.
+No terminal do backend, se o runtime usar outra porta, defina antes de iniciar:
+
+```powershell
+$env:AGENT_RUNTIME_BASE_URL = 'http://127.0.0.1:18000'
+```
+
+Em outro terminal, consulte:
+
+```powershell
+Invoke-WebRequest -Uri 'http://127.0.0.1:8080/api/v1/runtime/health' -UseBasicParsing
+```
+
+Com o runtime disponível, a resposta é HTTP 200 e contém `{"status":"UP"}`.
+O cabeçalho `X-Correlation-Id` identifica a chamada; é possível fornecer um
+UUID nesse cabeçalho ou deixar o backend criá-lo. Se o runtime estiver desligado,
+o backend retorna HTTP 502 e erro estruturado. Os timeouts em milissegundos
+devem ser positivos. A integração ainda não tem autenticação serviço-a-serviço;
+não a exponha fora de ambiente local.
+
 ### Próximas integrações
 
 - conectar o backend ao PostgreSQL e testar a integração;
-- executar teste de integração Java → Python;
-- verificar logs e correlation ID.
+- adicionar autenticação entre serviços e tracing distribuído antes de exposição externa.
 
 ## Limites
 
