@@ -49,3 +49,8 @@ Foco: operar a plataforma que executa IA e código com segurança.
 ## Como usar a trilha
 
 Para cada item do backlog, identificar quais disciplinas são exercitadas. O aprendizado não deve ser tratado como leitura isolada: deve resultar em código, teste, documentação ou experimento mensurável.
+
+Ao final de cada implementação, crie nesta pasta um documento Markdown didático,
+preferencialmente identificado pelo ID da tarefa. Explique objetivo, conceitos,
+funcionamento, alternativas, decisão, arquivos alterados, validação e trade-offs.
+Inclua o documento no mesmo pull request da implementação.

@@ -348,6 +348,13 @@ A estrutura pode evoluir, mas preserve separação de responsabilidades e atuali
 - Criar testes para regras, contratos e transições de estado.
 - Preferir mudanças incrementais e revisáveis.
 - Atualizar README, diagramas, contratos e ADRs junto com mudanças relevantes.
+- Ao concluir cada implementação, criar um Markdown didático em `docs/learning-path/`
+  explicando objetivo, conceitos, funcionamento, alternativas, decisão, arquivos,
+  validação e trade-offs.
+- Desenvolver cada feature em uma branch própria e abrir PR para `main`; após
+  confirmar o merge, atualizar `main` e criar a branch da próxima feature a
+  partir dela. Não fazer merge automaticamente nem misturar alterações preexistentes.
+- Consultar `.github/agents/mentor-engenharia.agent.md` para o fluxo de mentoria.
 - Medir qualidade, latência, tokens e custo desde as primeiras integrações LLM.
 - Não introduzir Kafka, Redis, Kubernetes, MCP ou RAG apenas porque estão no roadmap; implementar quando a fase e o caso de uso justificarem.
 
@@ -363,7 +370,7 @@ Ao assumir o projeto, faça esta verificação:
 6. Execute os testes e builds existentes, se houver.
 7. Identifique o primeiro item não concluído que tenha dependências satisfeitas.
 8. Apresente um resumo do estado atual e proponha a próxima tarefa pequena.
-9. Aguarde confirmação antes de ações destrutivas, alterações em branch protegida, publicação externa ou mudanças de infraestrutura.
+9. Aguarde confirmação antes de ações destrutivas, alterações em branch protegida, publicação externa não solicitada ou mudanças de infraestrutura.
 
 ### Formato esperado do primeiro relatório do novo assistente
 

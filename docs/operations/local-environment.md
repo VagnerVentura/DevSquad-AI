@@ -1,6 +1,6 @@
 # Ambiente local — plano inicial
 
-**Status:** especificação; ainda não é um Compose executável.
+**Status:** especificação de ambiente local; o backend Spring Boot já possui uma validação executável, mas PostgreSQL e Compose ainda não foram implementados.
 
 ## Ferramentas de desenvolvimento
 
@@ -43,12 +43,43 @@ Em etapas posteriores, pode incluir backend e runtime como serviços containeriz
 - Nunca commitar chaves de API, tokens do GitHub ou credenciais.
 - Separar configuração local, teste e produção.
 
-## Comandos de validação planejados
+## Comandos de validação
 
-Quando os serviços forem implementados:
-- verificar health check do backend;
-- verificar `/health` do runtime;
-- verificar conectividade com PostgreSQL;
+### Backend implementado
+
+```powershell
+cd backend
+.\mvnw.cmd test
+.\mvnw.cmd spring-boot:run
+```
+
+Em outro terminal:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:8080/actuator/health"
+```
+
+A resposta esperada inclui `status = UP`.
+
+### Agent Runtime implementado
+
+```powershell
+cd agent-orchestrator
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Em outro terminal:
+
+```powershell
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/health"
+```
+
+A resposta esperada é `status = UP`.
+
+### Próximos serviços
+
+- verificar conectividade com PostgreSQL quando o Compose existir;
 - executar teste de integração Java → Python;
 - verificar logs e correlation ID.
 

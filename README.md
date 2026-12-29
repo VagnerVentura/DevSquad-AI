@@ -72,4 +72,40 @@ As versões são referências iniciais e deverão ser fixadas em arquivos de bui
 
 ## Estado atual e próximos passos
 
-A documentação define a visão, os limites, a arquitetura proposta, as decisões iniciais e o backlog. A próxima atividade é revisar esta documentação, ajustar decisões e então iniciar a Sprint 0 de implementação.
+A documentação define a visão, os limites, a arquitetura proposta, as decisões iniciais e o backlog.
+
+### Implementado
+
+- **DS-001 — Monorepo:** diretórios do produto e convenções documentados.
+- **DS-002 — Backend Spring Boot:** aplicação Java 21 inicia na porta `8080` e oferece `GET /actuator/health`, com status HTTP `200` e corpo contendo `"status":"UP"`.
+- **DS-003 — Agent Runtime FastAPI:** runtime Python 3.12 inicia na porta `8000` e oferece `GET /health`, com status HTTP `200` e corpo `{"status":"UP"}`.
+
+### Executar o backend
+
+```powershell
+cd backend
+.\mvnw.cmd test
+.\mvnw.cmd spring-boot:run
+```
+
+Em outro terminal:
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:8080/actuator/health"
+```
+
+### Executar o Agent Runtime
+
+```powershell
+cd agent-orchestrator
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Em outro terminal:
+
+```powershell
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/health"
+```
+
+PostgreSQL, LangGraph, o Execution Engine isolado e a integração HTTP Java → Python ainda não foram implementados.
