@@ -11,7 +11,7 @@ O backlog é incremental e será repriorizado ao final de cada fase. Estimativas
 | DS-003 | Criar Agent Runtime FastAPI | Aplicação inicia e `/health` responde | Alta — implementado |
 | DS-004 | Criar PostgreSQL via Compose | Banco sobe com volume e health check | Alta — implementado |
 | DS-005 | Externalizar configurações | Sem segredos commitados; `.env.example` disponível | Alta — implementado |
-| DS-006 | Implementar cliente Java → Python | Chamada HTTP testada com timeout e erro tratado | Alta |
+| DS-006 | Implementar cliente Java → Python | Chamada HTTP testada com timeout e erro tratado | Alta — implementado |
 | DS-007 | Documentar execução local | Desenvolvedor reproduz ambiente seguindo README | Alta |
 
 ## Épico E-02 — Primeiro workflow

@@ -81,6 +81,7 @@ A documentação define a visão, os limites, a arquitetura proposta, as decisõ
 - **DS-003 — Agent Runtime FastAPI:** runtime Python 3.12 inicia na porta `8000` e oferece `GET /health`, com status HTTP `200` e corpo `{"status":"UP"}`.
 - **DS-004 — PostgreSQL local:** Docker Compose inicia o banco com volume persistente e health check.
 - **DS-005 — Configuração externa:** endereços e portas são configuráveis por ambiente, com exemplos locais sem segredos reais.
+- **DS-006 — Integração inicial Java → Python:** o backend consulta o health check do runtime com timeouts e erros estruturados.
 
 ### Executar o backend
 
@@ -129,4 +130,7 @@ Para configurar os serviços localmente, consulte o
 [guia de ambiente](docs/operations/local-environment.md#configuração) e a
 [explicação didática da DS-005](docs/learning-path/ds-005-configuracao-externa.md).
 
-LangGraph, o Execution Engine isolado, a conexão do backend ao banco e a integração HTTP Java → Python ainda não foram implementados.
+Com backend e runtime iniciados, consulte `GET http://127.0.0.1:8080/api/v1/runtime/health`.
+Veja o [guia didático da DS-006](docs/learning-path/ds-006-cliente-http-runtime.md).
+
+LangGraph, o Execution Engine isolado e a conexão do backend ao banco ainda não foram implementados.
