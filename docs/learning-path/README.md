@@ -58,3 +58,4 @@ Inclua o documento no mesmo pull request da implementação.
 ## Entregas
 
 - [DS-004 — PostgreSQL local com Docker Compose](ds-004-postgresql-compose.md)
+- [DS-005 — Configuração externa dos serviços](ds-005-configuracao-externa.md)
