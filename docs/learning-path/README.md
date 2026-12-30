@@ -54,3 +54,7 @@ Ao final de cada implementação, crie nesta pasta um documento Markdown didáti
 preferencialmente identificado pelo ID da tarefa. Explique objetivo, conceitos,
 funcionamento, alternativas, decisão, arquivos alterados, validação e trade-offs.
 Inclua o documento no mesmo pull request da implementação.
+
+## Entregas
+
+- [DS-004 — PostgreSQL local com Docker Compose](ds-004-postgresql-compose.md)

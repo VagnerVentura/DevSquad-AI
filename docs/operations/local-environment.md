@@ -1,6 +1,6 @@
 # Ambiente local — plano inicial
 
-**Status:** especificação de ambiente local; o backend Spring Boot já possui uma validação executável, mas PostgreSQL e Compose ainda não foram implementados.
+**Status:** backend, Agent Runtime e PostgreSQL local possuem implementações mínimas independentes; as integrações entre eles ainda não foram implementadas.
 
 ## Ferramentas de desenvolvimento
 
@@ -12,7 +12,8 @@
 - IntelliJ IDEA ou editor equivalente para Java.
 - VS Code ou editor equivalente para Python e documentação.
 
-As versões finais devem ser fixadas nos arquivos de build e documentadas quando a Sprint 1 começar.
+As versões implementadas estão nos arquivos de build e no Compose. As demais
+continuam propostas até sua implementação.
 
 ## Serviços locais previstos
 
@@ -24,17 +25,31 @@ As versões finais devem ser fixadas nos arquivos de build e documentadas quando
 
 As portas são propostas e podem ser alteradas para evitar conflitos.
 
-## Docker Compose
+## PostgreSQL via Docker Compose
 
-O Compose inicial deverá subir PostgreSQL com:
-- imagem versionada;
-- volume nomeado para persistência;
-- health check;
-- usuário e senha fornecidos por variáveis de ambiente;
-- banco de desenvolvimento sem dados reais;
-- nenhuma credencial real commitada.
+O `compose.yaml` inicia `postgres:17.7` com volume nomeado, health check e porta
+local `127.0.0.1:5432` por padrão. Na raiz do projeto:
 
-Em etapas posteriores, pode incluir backend e runtime como serviços containerizados.
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+docker compose exec -T postgres pg_isready -U devsquad -d devsquad
+```
+
+Se Docker estiver no Ubuntu/WSL, execute os comandos da raiz do projeto
+substituindo `docker compose` por `wsl -- docker compose`. O `ps` deve mostrar
+`healthy`; ajuste usuário e banco no comando `pg_isready` se alterar o exemplo.
+
+O `.env.example` contém apenas valores fictícios para desenvolvimento local sem
+dados reais. Altere `POSTGRES_PORT` no `.env` se a porta estiver ocupada. As
+variáveis de inicialização só criam usuário, senha e banco em um volume vazio;
+alterá-las depois não modifica o banco já inicializado.
+
+Para parar e remover o container sem excluir dados, execute `docker compose down`
+(ou `wsl -- docker compose down`). O volume persiste; removê-lo apaga os dados.
+Em etapas posteriores, o Compose pode incluir backend e runtime.
 
 ## Configuração
 
@@ -77,9 +92,9 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8000/health"
 
 A resposta esperada é `status = UP`.
 
-### Próximos serviços
+### Próximas integrações
 
-- verificar conectividade com PostgreSQL quando o Compose existir;
+- conectar o backend ao PostgreSQL e testar a integração;
 - executar teste de integração Java → Python;
 - verificar logs e correlation ID.
 
